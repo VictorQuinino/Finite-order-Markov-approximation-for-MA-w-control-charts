@@ -1,0 +1,102 @@
+library(pracma)
+library(expm)
+clear ()
+tic()
+gera_50_MA_dentro <- function(n, span, LIC, LSC){
+  
+  repeat{
+    
+    # número de médias necessárias
+    n_medias <- 50 + (span - 1)
+    
+    # gera todas as amostras de uma vez
+    amostras <- matrix(rnorm(n * n_medias, 0, 1),
+                       nrow = n_medias, ncol = n)
+    
+    # médias amostrais
+    medias <- rowMeans(amostras)
+    
+    # médias móveis gerais
+    MA <- stats::filter(medias, rep(1/span, span), sides = 1)
+    
+    # remove NAs iniciais
+    MA <- MA[!is.na(MA)]
+    
+    # condição: todas dentro
+    if(all(MA > LIC & MA < LSC)){
+      
+      return(list(
+        amostras = amostras,
+        medias = medias,
+        medias_moveis = MA
+      ))
+    }
+  }
+}
+
+
+u0=0
+n   <- 1
+#LSC <-0.651782538489034 
+LSC<-1.45743006379498
+LIC <- -LSC
+
+
+n_sim=1000000
+
+UU=c(0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.25,1.5)
+
+Result=matrix(0,13,3)
+
+for (ii in 1:13){
+u1=UU[ii]
+print(u1)
+GG=matrix(0,n_sim,1)
+for (i in 1:n_sim){
+  resultado <- gera_50_MA_dentro(n, 4, LIC, LSC)
+  R3=resultado$amostras[53,]
+  R2=resultado$amostras[52,]
+  R1=resultado$amostras[51,]
+  D<-c()
+  s1<-0
+  while (s1==0){
+    
+    R=rnorm(n,u1,1)
+  
+  M=(mean(R)+mean(R1)+mean(R2)+mean(R3))/4
+
+  if (M<LIC | M>LSC){
+    D=c(D,1)
+    s1=s1+1
+  }else{
+    D=c(D,1)
+    }
+  R1=R2
+  R2=R3
+  R3=R
+  
+  
+  
+  }
+  
+  GG[i]=sum(D)
+  
+}
+  
+ARL1=mean(GG)
+SDRL=(var(GG))^0.5
+Result[ii,1]=u1
+Result[ii,2]=ARL1
+Result[ii,3]=SDRL
+
+  
+}
+Result4=data.frame(Result)
+writexl::write_xlsx(Result4,"Result4.xlsx")
+toc()
+
+
+  
+
+
+
