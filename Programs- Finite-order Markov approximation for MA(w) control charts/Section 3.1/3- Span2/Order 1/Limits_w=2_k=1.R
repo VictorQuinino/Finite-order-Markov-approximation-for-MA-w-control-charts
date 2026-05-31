@@ -25,11 +25,11 @@ Sigma2<-Sigma_MA(m,w,DESVIO)
 
 
 #Sigma2 <- matrix(c((DESVIO^2)/w, (w-1)*(DESVIO^2)/(w^2), 
-#(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 2) # matriz de covariância
+#(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 2) # Covariance matrix
 
 LSC_optim<- function(LSC){
 A <- Miwa()
-mu2 <- c(u0, u2) # vetor média
+mu2 <- c(u0, u2) # Mean
 
 R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
 R1 <- pnorm(LSC,mean = u0,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u0,sd = DESVIO/(2^0.5))
@@ -37,19 +37,9 @@ R1 <- pnorm(LSC,mean = u0,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u0,sd = DESVI
 pa=R2[1] /R1[1]
 
 
-###################Ramo 2##################
+################### Branch 1 ##################
 
-mu2a <- c(u2, u1) # vetor média
-
-R2a <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2a, sigma = Sigma2,algorithm = A)
-R1a <- pnorm(LSC,mean = u2,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u2,sd = DESVIO/(2^0.5))
-
-pb=R2a[1] /R1a[1]
-
-
-###################Ramo 2##################
-
-mu2a <- c(u2, u1) # vetor média
+mu2a <- c(u2, u1) # Mean
 
 R2a <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2a, sigma = Sigma2,algorithm = A)
 R1a <- pnorm(LSC,mean = u2,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u2,sd = DESVIO/(2^0.5))
@@ -57,10 +47,20 @@ R1a <- pnorm(LSC,mean = u2,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u2,sd = DESV
 pb=R2a[1] /R1a[1]
 
 
+################### Branch 2 ##################
 
-###################Ramo 3##################
+mu2a <- c(u2, u1) # Mean
 
-mu2b <- c(u1, u1) # vetor média
+R2a <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2a, sigma = Sigma2,algorithm = A)
+R1a <- pnorm(LSC,mean = u2,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u2,sd = DESVIO/(2^0.5))
+
+pb=R2a[1] /R1a[1]
+
+
+
+################### Branch 3 ##################
+
+mu2b <- c(u1, u1) # Mean
 
 R2b <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2b, sigma = Sigma2,algorithm = A)
 R1b <- pnorm(LSC,mean = u1,sd = DESVIO/(2^0.5)) - pnorm(-LSC,mean = u1,sd = DESVIO/(2^0.5))
