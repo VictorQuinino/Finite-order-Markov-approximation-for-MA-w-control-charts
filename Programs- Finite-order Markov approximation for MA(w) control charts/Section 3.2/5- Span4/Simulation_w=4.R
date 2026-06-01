@@ -6,20 +6,20 @@ gera_50_MA_dentro <- function(n, span, LIC, LSC){
   
   repeat{
     
-    # número de médias necessárias
+    # Number of necessary means 
     n_medias <- 50 + (span - 1)
     
-    # gera todas as amostras de uma vez
+    # Generates all samples at once
     amostras <- matrix(rnorm(n * n_medias, 0, 1),
                        nrow = n_medias, ncol = n)
     
-    # médias amostrais
+    # Sample means
     medias <- rowMeans(amostras)
     
-    # médias móveis gerais
+    # General Moving averages
     MA <- stats::filter(medias, rep(1/span, span), sides = 1)
     
-    # remove NAs iniciais
+    # Removes initial NAs
     MA <- MA[!is.na(MA)]
     
     # condição: todas dentro
