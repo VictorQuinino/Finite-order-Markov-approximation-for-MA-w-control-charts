@@ -6,7 +6,7 @@ gera_50_MA2_dentro <- function(n, LIC, LSC){
   
   repeat{
     
-    # 51 médias → 50 MA(2)
+    # 51 means -> 50 MA(2)
     n_medias <- 51
     
     amostras <- matrix(rnorm(n * n_medias, 0, 1),
@@ -16,7 +16,7 @@ gera_50_MA2_dentro <- function(n, LIC, LSC){
     
     M2 <- (medias[-1] + medias[-length(medias)]) / 2
     
-    # condição: todas dentro do intervalo
+    # Condition: all samples within the control limits 
     if(all(M2 > LIC & M2 < LSC)){
       
       return(list(
