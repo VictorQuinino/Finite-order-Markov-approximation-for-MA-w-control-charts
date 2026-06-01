@@ -8,12 +8,12 @@ tic()
 options(digits=10)
 
 ########################################################
-# ENTRADAS
+# Inputs
 ########################################################
 
-w   <- 10                  # span da MA (mude aqui)
+w   <- 10                  # MA span 
 u1  <- 0                  # shift
-LSC <- 0.8685749346    # limite superior
+LSC <- 0.8685749346    # Upper limit
 
 n <- 1
 
@@ -28,7 +28,7 @@ maxpts <- 1e7
 abseps <- 1e-7
 
 ########################################################
-# PARÂMETROS DERIVADOS
+# Derivated parameters
 ########################################################
 
 DESVIO <- 1/sqrt(n)
