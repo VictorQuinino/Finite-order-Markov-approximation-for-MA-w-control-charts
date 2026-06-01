@@ -6,7 +6,7 @@ library(writexl)
 clear()
 tic()
 #set.seed(123)
-# Ramo 1
+# Branch 1
 tole=1e-8
 options(digits = 8)
 #A <- GenzBretz(abseps = tole, releps = 0)
@@ -18,7 +18,7 @@ DESVIO <- 1/(n^0.5)
 LSC=0.7274647166
 #LSC=1.626660557 
 Sigma2 <- matrix(c((DESVIO^2)/w, (w-1)*(DESVIO^2)/(w^2), 
-(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 2) # matriz de covariância
+(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 2) # Covariance matrix
 Sigma3 <- matrix(c((DESVIO^2)/w, (w-1)*(DESVIO^2)/(w^2),   
                    0, (w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w,(w-1)*(DESVIO^2)/(w^2),
                    0,(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 3)
@@ -32,7 +32,7 @@ for (ii in 1:13){
   u2=(u0+u1)/2
 
 
-  mu2 <- c(u0, u0) # vetor média
+  mu2 <- c(u0, u0) # Mean 
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
@@ -40,7 +40,7 @@ for (ii in 1:13){
                      0, (w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w,(w-1)*(DESVIO^2)/(w^2),
                      0,(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 3)
   
-  mu3 <- c(u0, u0, u2) # vetor média
+  mu3 <- c(u0, u0, u2) # Mean 
   
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -59,12 +59,12 @@ for (ii in 1:13){
   
   #print(T)
   
-  ###################Ramo 2##################
-  mu2 <- c(u0, u2) # vetor média
+  ################### Branch 2##################
+  mu2 <- c(u0, u2) # Mean 
   
   R2 <- pmvnorm(lower = c(-LSC,LSC), upper = c(LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u0, u2, u1) # vetor média
+  mu3 <- c(u0, u2, u1) # Mean 
   
   
   R3<-pmvnorm(lower = c(-LSC,LSC,-LSC), upper=c(LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
@@ -83,18 +83,18 @@ for (ii in 1:13){
   
   #print(T1)
   
-  ###################Ramo 3##################
-  mu2 <- c(u0, u2) # vetor média
+  ################### Branch 3##################
+  mu2 <- c(u0, u2) # Mean 
   
   f2 <- function(x) {
-    # x é vetor c(x1, x2)
+    # x is the vector c(x1, x2)
     dmvnorm(x, mean = mu2, sigma = Sigma2)
   }
   
   R2 <- pmvnorm(lower = c(-LSC,-Inf), upper = c(LSC,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
   
-  mu3 <- c(u0, u2, u1) # vetor média
+  mu3 <- c(u0, u2, u1) # Mean 
   
   R3<-pmvnorm(lower = c(-LSC,-Inf,-LSC), upper=c(LSC,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -111,13 +111,13 @@ for (ii in 1:13){
   
   #print(T2)
   
-  ###################Ramo 4##################
+  ################### Branch 4##################
   
-  mu2 <- c(u0, u2) # vetor média
+  mu2 <- c(u0, u2) # Mean 
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u0, u2, u1) # vetor média
+  mu3 <- c(u0, u2, u1) # Mean 
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
   pd=R3[1] /R2[1]
@@ -133,12 +133,12 @@ for (ii in 1:13){
   
   #print(T3)
   
-  ###################Ramo 6##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 6##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(LSC,-Inf), upper = c(Inf,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean 
   
   R3<-pmvnorm(lower = c(LSC,-Inf,-LSC), upper=c(Inf,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -157,12 +157,12 @@ for (ii in 1:13){
   #print(T4)
   
   
-  ###################Ramo 7##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 7##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(LSC,-LSC), upper = c(Inf,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean 
   
   R3<-pmvnorm(lower = c(LSC,-LSC,-LSC), upper=c(Inf,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -180,12 +180,12 @@ for (ii in 1:13){
   
   #print(T5)
   
-  ###################Ramo 8##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 8##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(-Inf,LSC), upper = c(-LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean 
   
   R3<-pmvnorm(lower = c(-Inf,LSC,-LSC), upper=c(-LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -203,12 +203,12 @@ for (ii in 1:13){
   
   #print(T6)
   
-  ###################Ramo 10##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 10##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(-Inf,-LSC), upper = c(-LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean 
   
   R3<-pmvnorm(lower = c(-Inf,-LSC,-LSC), upper=c(-LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -226,12 +226,12 @@ for (ii in 1:13){
   
   #print(T7)
   
-  ###################Ramo 11##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 11##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(-LSC,LSC), upper = c(LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean 
   
   R3<-pmvnorm(lower = c(-LSC,LSC,-LSC), upper=c(LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -249,12 +249,12 @@ for (ii in 1:13){
   
   #print(T8)
   
-  ###################Ramo 12##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 12##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(-LSC,-Inf), upper = c(LSC,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean 
   
   R3<-pmvnorm(lower = c(-LSC,-Inf,-LSC), upper=c(LSC,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -272,12 +272,12 @@ for (ii in 1:13){
   
   #print(T9)
   
-  ###################Ramo 13##################
-  mu2 <- c(u2, u1) # vetor média
+  ################### Branch 13##################
+  mu2 <- c(u2, u1) # Mean 
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u2, u1, u1) # vetor média
+  mu3 <- c(u2, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -295,12 +295,12 @@ for (ii in 1:13){
   
   #print(T10)
   
-  ###################Ramo 14##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 14##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,LSC), upper = c(LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,LSC,-LSC), upper=c(LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -318,12 +318,12 @@ for (ii in 1:13){
   
   #print(T11)
   
-  ###################Ramo 15##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 15##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,-Inf), upper = c(LSC,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-Inf,-LSC), upper=c(LSC,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -342,12 +342,12 @@ for (ii in 1:13){
   #print(T12)
   
   
-  ###################Ramo 16##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 16##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -365,12 +365,12 @@ for (ii in 1:13){
   
   #print(T13)
   
-  ###################Ramo 18##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 18##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(LSC,-Inf), upper = c(Inf,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(LSC,-Inf,-LSC), upper=c(Inf,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -388,12 +388,12 @@ for (ii in 1:13){
   
   #print(T14)
   
-  ###################Ramo 19##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 19##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(LSC,-LSC), upper = c(Inf,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(LSC,-LSC,-LSC), upper=c(Inf,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -411,12 +411,12 @@ for (ii in 1:13){
   
   #print(T15)
   
-  ###################Ramo 20##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 20##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-Inf,LSC), upper = c(-LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-Inf,LSC,-LSC), upper=c(-LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -434,12 +434,12 @@ for (ii in 1:13){
   
   #print(T16)
   
-  ###################Ramo 22##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 22##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-Inf,-LSC), upper = c(-LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-Inf,-LSC,-LSC), upper=c(-LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -457,12 +457,12 @@ for (ii in 1:13){
   
   #print(T17)
   
-  ###################Ramo 24##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 24##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(LSC,-Inf), upper = c(Inf,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(LSC,-Inf,-LSC), upper=c(Inf,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -480,12 +480,12 @@ for (ii in 1:13){
   
   #print(T18)
   
-  ###################Ramo 25##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 25##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(LSC,-LSC), upper = c(Inf,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(LSC,-LSC,-LSC), upper=c(Inf,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -505,12 +505,12 @@ for (ii in 1:13){
   
   
   
-  ###################Ramo 26##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 26##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-Inf,LSC), upper = c(-LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-Inf,LSC,-LSC), upper=c(-LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -528,12 +528,12 @@ for (ii in 1:13){
   
   #print(T20)
   
-  ###################Ramo 28##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 28##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-Inf,-LSC), upper = c(-LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-Inf,-LSC,-LSC), upper=c(-LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -550,12 +550,12 @@ for (ii in 1:13){
   T21=px+pxs+pxi
   
   #print(T21)
-  ###################Ramo 29##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 29##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,LSC), upper = c(LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,LSC,-LSC), upper=c(LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -573,12 +573,12 @@ for (ii in 1:13){
   
   #print(T22)
   
-  ###################Ramo 30##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 30##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,-Inf), upper = c(LSC,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-Inf,-LSC), upper=c(LSC,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -596,12 +596,12 @@ for (ii in 1:13){
   
   #print(T23)
   
-  ###################Ramo 31##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 31##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -620,12 +620,12 @@ for (ii in 1:13){
   #print(T24)
   
   
-  ###################Ramo 33##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 33##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(LSC,-Inf), upper = c(Inf,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(LSC,-Inf,-LSC), upper=c(Inf,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -644,12 +644,12 @@ for (ii in 1:13){
   #print(T24)
   
   
-  ###################Ramo 34##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 34##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(LSC,-LSC), upper = c(Inf,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(LSC,-LSC,-LSC), upper=c(Inf,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -667,12 +667,12 @@ for (ii in 1:13){
   
   #print(T24)
   
-  ###################Ramo 35##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 35##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-Inf,LSC), upper = c(-LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-Inf,LSC,-LSC), upper=c(-LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -691,12 +691,12 @@ for (ii in 1:13){
   #print(T24)
   
   
-  ###################Ramo 37##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 37##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-Inf,-LSC), upper = c(-LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-Inf,-LSC,-LSC), upper=c(-LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -713,12 +713,12 @@ for (ii in 1:13){
   T24=py4+py4s+py4i
   
   #print(T24)
-  ###################Ramo 38##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 38##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,LSC), upper = c(LSC,Inf), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,LSC,-LSC), upper=c(LSC,Inf,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -736,12 +736,12 @@ for (ii in 1:13){
   
   #print(T24)
   
-  ###################Ramo 39##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 39##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,-Inf), upper = c(LSC,-LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-Inf,-LSC), upper=c(LSC,-LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -759,12 +759,12 @@ for (ii in 1:13){
   
   #print(T24)
   
-  ###################Ramo 40##################
-  mu2 <- c(u1, u1) # vetor média
+  ################### Branch 40##################
+  mu2 <- c(u1, u1) # Mean
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC), upper = c(LSC,LSC), mean = mu2, sigma = Sigma2,algorithm = A)
   
-  mu3 <- c(u1, u1, u1) # vetor média
+  mu3 <- c(u1, u1, u1) # Mean
   
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC), mean = mu3, sigma = Sigma3,algorithm = A)
   
@@ -782,7 +782,7 @@ for (ii in 1:13){
   
   #print(T24)
   
-  # Vetores c1 a c40 (linhas completas com zeros)
+  # Vectors c1 to c40 (lines filled with zeros)
   c1 <- c(0, pas, pai, pa, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
   c2 <- c(0, 0, 0, 0, pbs, pbi, pb, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
   c3 <- c(0, 0, 0, 0, 0, 0, 0, pcs, pci, pc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
