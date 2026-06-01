@@ -4,7 +4,7 @@ library(mvtnorm)
 library(cubature)
 clear()
 tic()
-# Ramo 1
+# Branch 1
 tole=1e-5
 A <- Miwa()
 n=1
