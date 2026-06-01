@@ -32,7 +32,7 @@ LSC_optim<- function(LSC){
   
   R2 <- pmvnorm(lower = c(-LSC,-LSC,-LSC,-LSC,-LSC), upper = c(LSC,LSC,LSC,LSC,LSC), mean = mu2, sigma = Sigma5,algorithm = A)
   
-  mu3 <- c(u0,u0,u0,u0,u0,u2) # vetor média
+  mu3 <- c(u0,u0,u0,u0,u0,u2) # Mean
   R3<-pmvnorm(lower = c(-LSC,-LSC,-LSC,-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC,LSC,LSC,LSC), mean = mu3, sigma = Sigma6,algorithm = A)
   
   pa=R3[1] /R2[1]
