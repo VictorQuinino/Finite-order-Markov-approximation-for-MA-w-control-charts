@@ -19,7 +19,7 @@ upperLimit <- c(0.75)  # Upper bound for u
 R1=(1/(upperLimit[1]-lowerLimit[1]))
 A <- Miwa()
 Sigma2 <- matrix(c((DESVIO^2)/w, (w-1)*(DESVIO^2)/(w^2), 
-                   (w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 2) # matriz de covariância
+                   (w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 2) # Covariance matrix
 Sigma3 <- matrix(c((DESVIO^2)/w, (w-1)*(DESVIO^2)/(w^2),   
                    0, (w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w,(w-1)*(DESVIO^2)/(w^2),
                    0,(w-1)*(DESVIO^2)/(w^2), (DESVIO^2)/w), nrow = 3)
