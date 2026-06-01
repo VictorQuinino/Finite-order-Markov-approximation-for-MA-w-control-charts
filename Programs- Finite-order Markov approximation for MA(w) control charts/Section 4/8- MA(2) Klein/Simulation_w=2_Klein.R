@@ -6,7 +6,7 @@ gera_50_MA2_regra22_lado <- function(n, LIC, LSC){
   
   repeat{
     
-    # 51 médias → 50 MA(2)
+    # 51 means -> 50 MA(2)
     n_medias <- 51
     
     amostras <- matrix(rnorm(n * n_medias, 0, 1),
@@ -16,15 +16,15 @@ gera_50_MA2_regra22_lado <- function(n, LIC, LSC){
     
     M2 <- (medias[-1] + medias[-length(medias)]) / 2
     
-    # identifica violações por lado
+    # Identifies a sample being above or below control limits
     acima  <- M2 >= LSC
     abaixo <- M2 <= LIC
     
-    # verifica duas consecutivas do mesmo lado
+    # Verifies two consecultive samples being beyond control limits
     duas_acima  <- any(acima[-1]  & acima[-length(acima)])
     duas_abaixo <- any(abaixo[-1] & abaixo[-length(abaixo)])
     
-    # aceita somente se não houver duas consecutivas do mesmo lado
+    # Moves on only if there are no consecultive samples beyond the same control limit
     if(!(duas_acima | duas_abaixo)){
       
       return(list(
