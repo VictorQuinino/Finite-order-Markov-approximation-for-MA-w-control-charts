@@ -42,7 +42,7 @@ nprob  <- 2*k+4
 ntrans <- 2*k+5
 
 ########################################################
-# ALGORITMO DE INTEGRAÇÃO
+# Integration Algorithm
 ########################################################
 
 A <- GenzBretz(maxpts=maxpts,
@@ -50,7 +50,7 @@ A <- GenzBretz(maxpts=maxpts,
                releps=0)
 #A <- Miwa()
 ########################################################
-# MATRIZ DE COVARIÂNCIA MA
+# MA convariance matrix
 ########################################################
 
 Sigma_MA <- function(m,w,DESVIO){
@@ -66,7 +66,7 @@ Sigma2 <- Sigma_MA(d2,w,DESVIO)
 Sigma3 <- Sigma_MA(d3,w,DESVIO)
 
 ########################################################
-# LIMITES DAS INTEGRAIS
+# Integration limits
 ########################################################
 
 lower2 <- rep(-LSC,d2)
@@ -76,7 +76,7 @@ lower3 <- rep(-LSC,d3)
 upper3 <- rep( LSC,d3)
 
 ########################################################
-# FUNÇÕES DE PROBABILIDADE
+# Probability functions
 ########################################################
 
 prob2 <- function(mu)
@@ -94,7 +94,7 @@ prob3 <- function(mu)
           algorithm=A)[1]
 
 ########################################################
-# SEQUÊNCIA DE MÉDIAS
+# Sequence of means
 ########################################################
 
 u0 <- 0
@@ -108,7 +108,7 @@ seqmu <- c(
 )
 
 ########################################################
-# PROBABILIDADES pj
+# pj probabilities
 ########################################################
 
 p <- numeric(nprob)
@@ -125,7 +125,7 @@ for(j in 1:nprob){
 }
 
 ########################################################
-# MATRIZ Q
+# Matrix Q
 ########################################################
 
 Q <- matrix(0,ntrans,ntrans)
