@@ -53,7 +53,7 @@ LSC_optim<- function(LSC){
   R2a <- pmvnorm(lower = c(-LSC,-LSC,-LSC,-LSC,-LSC,-LSC), upper = c(LSC,LSC,LSC,LSC,LSC,LSC), mean = mu2a, sigma = Sigma4,algorithm = A)
   
   
-  mu3a <- c(u0,u0,u0,u0,u0,u2a,u2b) # vetor média
+  mu3a <- c(u0,u0,u0,u0,u0,u2a,u2b) # Mean
   
   R3a<-pmvnorm(lower = c(-LSC,-LSC,-LSC,-LSC,-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC,LSC,LSC,LSC,LSC), mean = mu3a, sigma = Sigma5,algorithm = A)
   
@@ -67,7 +67,7 @@ LSC_optim<- function(LSC){
   R2b <- pmvnorm(lower = c(-LSC,-LSC,-LSC,-LSC,-LSC,-LSC), upper = c(LSC,LSC,LSC,LSC,LSC,LSC), mean = mu2b, sigma = Sigma4,algorithm = A)
   
   
-  mu3b <- c(u0,u0,u0,u0,u2a,u2b,u2c) # vetor média
+  mu3b <- c(u0,u0,u0,u0,u2a,u2b,u2c) # Mean
   R3b<-pmvnorm(lower = c(-LSC,-LSC,-LSC,-LSC,-LSC,-LSC,-LSC), upper=c(LSC,LSC,LSC,LSC,LSC,LSC,LSC), mean = mu3b, sigma = Sigma5,algorithm = A)
   
   
