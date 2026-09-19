@@ -1,0 +1,119 @@
+library(pracma)
+library(expm)
+library(mvtnorm)
+library(cubature)
+tic()
+
+## ============================================================
+## MA(w=5) control limit calibration -- APPROXIMATION ORDER k=1
+## Generalized from the validated k=8 script (w=5, n=5), following
+## the same deterministic phase-progression logic (u0 -> ... -> u1).
+## Number of transient states = k + w + 1 = 1 + 5 + 1 = 7
+## Number of branch transitions = k + w = 6
+##
+## IMPORTANT: validate the resulting LSC against the Monte Carlo
+## simulator (simula_RL_MAw, span=5) before trusting it.
+## ============================================================
+
+tole=1e-10
+options(digits = 10)
+
+n=5
+u0=0
+u1=0                      # kept 0 for calibration (ARL at delta=0)
+DESVIO <- 1/(n^0.5)
+
+Sigma_MA <- function(m, w, DESVIO){
+  sigma2 <- DESVIO^2
+  outer(1:m, 1:m, function(i,j){
+    (sigma2 / w^2) * pmax(0, w - abs(i-j))
+  })
+}
+
+w <- 5
+k <- 1
+Sigma_k  <- Sigma_MA(m = 1, w = w, DESVIO)   # k = 1
+Sigma_k1 <- Sigma_MA(m = 2, w = w, DESVIO)   # k + 1 = 2
+
+LSC_optim <- function(LSC) {
+  A <- GenzBretz(maxpts = 1e7, abseps = 1e-7, releps = 0)
+  A <- Miwa()
+  # ---- Branch 1 ----
+  mu_d <- c(u0)
+  Rd <- pmvnorm(lower = -LSC, upper = LSC, mean = mu_d, sigma = Sigma_k, algorithm = A)
+  mu_n <- c(u0, ((4)*u0 + 1*u1)/5)
+  Rn <- pmvnorm(lower = rep(-LSC, k+1), upper = rep(LSC, k+1), mean = mu_n, sigma = Sigma_k1, algorithm = A)
+  pa <- Rn[1] / Rd[1]
+
+  # ---- Branch 2 ----
+  mu_d <- c(((4)*u0 + 1*u1)/5)
+  Rd <- pmvnorm(lower = -LSC, upper = LSC, mean = mu_d, sigma = Sigma_k, algorithm = A)
+  mu_n <- c(((4)*u0 + 1*u1)/5, ((3)*u0 + 2*u1)/5)
+  Rn <- pmvnorm(lower = rep(-LSC, k+1), upper = rep(LSC, k+1), mean = mu_n, sigma = Sigma_k1, algorithm = A)
+  pb <- Rn[1] / Rd[1]
+
+  # ---- Branch 3 ----
+  mu_d <- c(((3)*u0 + 2*u1)/5)
+  Rd <- pmvnorm(lower = -LSC, upper = LSC, mean = mu_d, sigma = Sigma_k, algorithm = A)
+  mu_n <- c(((3)*u0 + 2*u1)/5, ((2)*u0 + 3*u1)/5)
+  Rn <- pmvnorm(lower = rep(-LSC, k+1), upper = rep(LSC, k+1), mean = mu_n, sigma = Sigma_k1, algorithm = A)
+  pc <- Rn[1] / Rd[1]
+
+  # ---- Branch 4 ----
+  mu_d <- c(((2)*u0 + 3*u1)/5)
+  Rd <- pmvnorm(lower = -LSC, upper = LSC, mean = mu_d, sigma = Sigma_k, algorithm = A)
+  mu_n <- c(((2)*u0 + 3*u1)/5, ((1)*u0 + 4*u1)/5)
+  Rn <- pmvnorm(lower = rep(-LSC, k+1), upper = rep(LSC, k+1), mean = mu_n, sigma = Sigma_k1, algorithm = A)
+  pd <- Rn[1] / Rd[1]
+
+  # ---- Branch 5 ----
+  mu_d <- c(((1)*u0 + 4*u1)/5)
+  Rd <- pmvnorm(lower = -LSC, upper = LSC, mean = mu_d, sigma = Sigma_k, algorithm = A)
+  mu_n <- c(((1)*u0 + 4*u1)/5, u1)
+  Rn <- pmvnorm(lower = rep(-LSC, k+1), upper = rep(LSC, k+1), mean = mu_n, sigma = Sigma_k1, algorithm = A)
+  pe <- Rn[1] / Rd[1]
+
+  # ---- Branch 6 ----
+  mu_d <- c(u1)
+  Rd <- pmvnorm(lower = -LSC, upper = LSC, mean = mu_d, sigma = Sigma_k, algorithm = A)
+  mu_n <- c(u1, u1)
+  Rn <- pmvnorm(lower = rep(-LSC, k+1), upper = rep(LSC, k+1), mean = mu_n, sigma = Sigma_k1, algorithm = A)
+  pf <- Rn[1] / Rd[1]
+
+  # ---- Transition matrix (7 states) ----
+  c1 <- c(0, pa, 0, 0, 0, 0, 0)
+  c2 <- c(0, 0, pb, 0, 0, 0, 0)
+  c3 <- c(0, 0, 0, pc, 0, 0, 0)
+  c4 <- c(0, 0, 0, 0, pd, 0, 0)
+  c5 <- c(0, 0, 0, 0, 0, pe, 0)
+  c6 <- c(0, 0, 0, 0, 0, 0, pf)
+  c7 <- c(0, 0, 0, 0, 0, 0, pf)
+  Q <- rbind(c1, c2, c3, c4, c5, c6, c7)
+
+  V <- c(1, 0, 0, 0, 0, 0, 0)
+  I <- diag(rep(1, 7))
+  U <- ones(7, 1)
+
+  P1 <- solve(I - Q)
+  ARLa <- V %*% P1
+  ARLb <- ARLa %*% U
+
+  return((ARLb - 370.4))
+}
+set.seed(123)
+
+LI <- 0.4/sqrt(n)
+LS <- 2.0/sqrt(n)
+
+par_optim <- uniroot(
+  LSC_optim,
+  lower = LI,
+  upper = LS,
+  tol = 1e-12,     
+  maxiter = 1000   
+)
+
+Ua <- par_optim[[1]][1]
+cat('LSC (k=1, w=5, n=1) =', Ua, "\n")
+
+toc()
